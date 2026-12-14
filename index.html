@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Midavia — електромотори, гуми и дигитални услуги</title>
+<meta name="description" content="Midavia: електрически мотори Sur-Ron, китове за конверсия и батерии през магазина SilentTrax, гуми за самосвали на едро и дигитални услуги — автоматизация, Excel, сайтове, преводи.">
+<link rel="icon" href="midavia-znak.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0b0d14;--bg2:#12141f;--card:#171a27;--line:#262b3d;--tx:#eef1f7;--mut:#9aa3b8;--a1:#4F46E5;--a2:#06B6D4;--ok:#8be0b0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.grad{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* меню */
+header{position:sticky;top:0;z-index:10;background:rgba(11,13,20,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:.5px}
+.brand img{width:34px;height:34px;border-radius:9px}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px;color:var(--mut)}
+.nav ul a:hover{color:var(--tx)}
+@media(max-width:760px){.nav ul{display:none}}
+/* бутони */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:700;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-p{background:linear-gradient(90deg,var(--a1),var(--a2));color:#fff;box-shadow:0 8px 30px rgba(79,70,229,.35)}
+.btn-g{border:1px solid var(--line);background:var(--bg2)}
+/* герой */
+.hero{position:relative;overflow:hidden;padding:96px 0 80px}
+.hero:before{content:"";position:absolute;inset:-40% -20% auto auto;width:720px;height:720px;background:radial-gradient(circle,rgba(6,182,212,.22),transparent 60%);pointer-events:none}
+.hero:after{content:"";position:absolute;left:-200px;bottom:-300px;width:640px;height:640px;background:radial-gradient(circle,rgba(79,70,229,.25),transparent 60%);pointer-events:none}
+.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.08;margin:0 0 18px;max-width:820px}
+.hero p{font-size:19px;color:var(--mut);max-width:640px;margin:0 0 30px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.tag{font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;color:var(--mut);background:var(--bg2)}
+/* секции */
+section{padding:72px 0;border-top:1px solid var(--line)}
+.kicker{font-size:13px;text-transform:uppercase;letter-spacing:2px;color:var(--a2);font-weight:700}
+h2{font-size:clamp(28px,4vw,40px);margin:8px 0 14px}
+.lead{color:var(--mut);max-width:680px;margin:0 0 34px;font-size:17px}
+.grid{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:#3a4260;transform:translateY(-3px)}
+.card h3{margin:10px 0 8px;font-size:20px}
+.card p{color:var(--mut);margin:0 0 14px}
+.ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,rgba(79,70,229,.25),rgba(6,182,212,.25))}
+.more{color:var(--a2);font-weight:700}
+/* продукти */
+.prod{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.prod .img{aspect-ratio:4/3;background:#fff center/contain no-repeat}
+.prod .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod .t{font-weight:700}
+.prod .pr{color:var(--ok);font-weight:800;font-size:18px}
+.prod .s{color:var(--mut);font-size:14px}
+.cats{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0}
+/* гуми */
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.list{list-style:none;padding:0;margin:0 0 24px}
+.list li{padding:10px 0 10px 30px;position:relative;border-bottom:1px dashed var(--line);color:var(--tx)}
+.list li:before{content:"✓";position:absolute;left:4px;color:var(--a2);font-weight:900}
+.tire{width:100%;aspect-ratio:1;border-radius:50%;max-width:340px;margin:auto;background:
+ radial-gradient(circle,#0b0d14 0 30%,#2a2f42 30% 34%,#11131c 34% 58%,transparent 58%),
+ repeating-conic-gradient(#1b1f2d 0 6deg,#262b3d 6deg 12deg);box-shadow:0 0 0 10px #12141f,0 30px 80px rgba(6,182,212,.18)}
+/* профили */
+.pf{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pf b{font-size:18px}
+.pf span{color:var(--mut);font-size:14px}
+/* стъпки */
+.steps{counter-reset:s}
+.step{position:relative;padding-left:58px}
+.step:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,var(--a1),var(--a2))}
+/* контакт */
+.contact{text-align:center;background:linear-gradient(135deg,rgba(79,70,229,.18),rgba(6,182,212,.12));border:1px solid var(--line);border-radius:24px;padding:56px 24px}
+footer{padding:34px 0 50px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+</style>
+</head>
+<body>
+
+<header><div class="wrap nav">
+  <a class="brand" href="#top"><img src="midavia-znak.svg" alt="Midavia"><span class="grad">midavia</span></a>
+  <ul>
+    <li><a href="#magazin">Магазин</a></li>
+    <li><a href="#gumi">Гуми</a></li>
+    <li><a href="#uslugi">Услуги</a></li>
+    <li><a href="#oferti">Оферти</a></li>
+    <li><a href="#kontakt">Контакт</a></li>
+  </ul>
+  <a class="btn btn-p" href="https://silent-trax.com" target="_blank" rel="noopener">Към магазина →</a>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <div class="kicker">Midavia</div>
+  <h1>Ток, гума и код — <span class="grad">три посоки, една фирма</span>.</h1>
+  <p>Продаваме електрически мотори, китове за конверсия и батерии, внасяме гуми за самосвали на едро и правим дигитална работа — автоматизация, таблици, сайтове и преводи.</p>
+  <div class="cta">
+    <a class="btn btn-p" href="https://silent-trax.com" target="_blank" rel="noopener">⚡ Магазинът SilentTrax</a>
+    <a class="btn btn-g" href="#oferti">Нашите оферти</a>
+    <a class="btn btn-g" href="mailto:info@midavia.com">info@midavia.com</a>
+  </div>
+  <div class="tags">
+    <span class="tag">Sur-Ron</span><span class="tag">Китове MTX 250–3000W</span><span class="tag">Батерии 36–72V</span>
+    <span class="tag">Гуми 315/80R22.5</span><span class="tag">Excel и PDF</span><span class="tag">Автоматизация</span><span class="tag">Сайтове</span><span class="tag">Преводи EN↔BG</span>
+  </div>
+</div></div>
+
+<section id="posoki"><div class="wrap">
+  <div class="kicker">С какво се занимаваме</div>
+  <h2>Три направления</h2>
+  <p class="lead">Всяко си има собствено място и собствени срокове — не ги смесваме.</p>
+  <div class="grid g3">
+    <a class="card" href="#magazin"><div class="ico">⚡</div><h3>Електромобилност</h3><p>Електрически мотори Sur-Ron, китове за превръщане на обикновен велосипед в електрически, батерии и готови пакети. Продажбата е през нашия онлайн магазин SilentTrax.</p><span class="more">16 продукта →</span></a>
+    <a class="card" href="#gumi"><div class="ico">🛞</div><h3>Гуми за самосвали</h3><p>Гуми 315/80R22.5 за задни оси на самосвали — внос на цял контейнер директно от производителите. Оферта по запитване.</p><span class="more">Поискай оферта →</span></a>
+    <a class="card" href="#uslugi"><div class="ico">⚙️</div><h3>Дигитални услуги</h3><p>Автоматизация на рутинни задачи, Excel формули и табла, PDF в Word или Excel, сайтове и лендинг страници, чатботове, преводи и редакция на текстове.</p><span class="more">Виж услугите →</span></a>
+  </div>
+</div></section>
+
+<section id="magazin"><div class="wrap">
+  <div class="kicker">Магазин · SilentTrax</div>
+  <h2>Електрически мотори, китове и батерии</h2>
+  <p class="lead">Поръчката, плащането и доставката са в магазина ни в Shopify. Цените по-долу са началните; актуалната цена и срокът са на страницата на всеки продукт.</p>
+  <div class="grid g4">
+    <a class="card prod" href="https://silent-trax.com/products/sur-ron-light-bee-x-2026" target="_blank" rel="noopener"><div class="img" style="background-image:url('https://cdn.shopify.com/s/files/1/0992/6869/0249/files/viber___2026-06-15_11-48-09-766.jpg?v=1781515834');background-size:cover"></div><div class="b"><span class="t">Sur-Ron Light Bee X 2026</span><span class="s">Електрически мотор</span><span class="pr">от 3 690 €</span></div></a>
+    <a class="card prod" href="https://silent-trax.com/products/sur-ron-ultra-bee-2026" target="_blank" rel="noopener"><div class="img" style="background-image:url('https://cdn.shopify.com/s/files/1/0992/6869/0249/files/viber___2026-06-15_11-52-08-798_143a91ed-7bba-47d8-b739-5ec522128313.jpg?v=1781518530');background-size:cover"></div><div class="b"><span class="t">Sur-Ron Ultra Bee 2026</span><span class="s">Електрически мотор</span><span class="pr">от 5 690 €</span></div></a>
+    <a class="card prod" href="https://silent-trax.com/collections/conversion-kits" target="_blank" rel="noopener"><div class="img" style="background-image:url('https://cdn.shopify.com/s/files/1/0992/6869/0249/files/H2fa82026cee442deadbe7fb42a45f131k.jpg?v=1770460511')"></div><div class="b"><span class="t">Китове MTX 250W–3000W</span><span class="s">Превръщат велосипед в електрически</span><span class="pr">от 319,99 €</span></div></a>
+    <a class="card prod" href="https://silent-trax.com/collections/batteries" target="_blank" rel="noopener"><div class="img" style="background-image:url('https://cdn.shopify.com/s/files/1/0992/6869/0249/files/bat_27_67c1aac35f.png?v=1790597240')"></div><div class="b"><span class="t">Батерии 36V–72V</span><span class="s">Изпращат се от склад в Европа</span><span class="pr">от 319,99 €</span></div></a>
+  </div>
+  <div class="cats">
+    <a class="btn btn-g" href="https://silent-trax.com/collections/e-bikes" target="_blank" rel="noopener">Е-мотори</a>
+    <a class="btn btn-g" href="https://silent-trax.com/collections/conversion-kits" target="_blank" rel="noopener">Китове за конверсия</a>
+    <a class="btn btn-g" href="https://silent-trax.com/collections/batteries" target="_blank" rel="noopener">Батерии</a>
+    <a class="btn btn-g" href="https://silent-trax.com/collections/bundles" target="_blank" rel="noopener">Пакети кит + батерия</a>
+    <a class="btn btn-p" href="https://silent-trax.com" target="_blank" rel="noopener">Целият магазин →</a>
+  </div>
+</div></section>
+
+<section id="gumi"><div class="wrap split">
+  <div>
+    <div class="kicker">Гуми на едро</div>
+    <h2>315/80R22.5 за самосвали</h2>
+    <p class="lead">Гуми за задните (задвижващи) оси на самосвали и строителна техника. Работим на цял контейнер, директно с фабриките — без посредници по веригата.</p>
+    <ul class="list">
+      <li>Размер 315/80R22.5, шарки за тежки условия (кариери, строителни обекти)</li>
+      <li>Марки: HIFLY, Otani, GT Radial, Linglong, Sailun, Jinyu, Doublestar</li>
+      <li>Контейнер ≈ 246 гуми — подходящо за превозвачи, сервизи и търговци</li>
+      <li>Цената зависи от марката и количеството — пишете ни за оферта</li>
+    </ul>
+    <a class="btn btn-p" href="mailto:info@midavia.com?subject=%D0%9E%D1%84%D0%B5%D1%80%D1%82%D0%B0%20%D0%B7%D0%B0%20%D0%B3%D1%83%D0%BC%D0%B8%20315%2F80R22.5">Поискай оферта за гуми</a>
+  </div>
+  <div class="tire" aria-hidden="true"></div>
+</div></section>
+
+<section id="uslugi"><div class="wrap">
+  <div class="kicker">Дигитални услуги</div>
+  <h2>Работата, която отнема часове — за минути</h2>
+  <p class="lead">Работим дистанционно, на български и английски. Преди голяма поръчка правим безплатна малка мостра, за да видите резултата, преди да платите.</p>
+  <div class="grid g3">
+    <div class="card"><div class="ico">🤖</div><h3>Автоматизация</h3><p>Скриптове и потоци, които сами вадят, подреждат и пращат данни — вместо ръчно копиране всеки ден.</p></div>
+    <div class="card"><div class="ico">📊</div><h3>Excel и табла</h3><p>Формули, почистване на таблици, отчети и табла (dashboard — един екран с най-важните числа).</p></div>
+    <div class="card"><div class="ico">📄</div><h3>PDF → Word / Excel</h3><p>Прехвърляне на сканирани и готови PDF файлове в документи и таблици, които се редактират.</p></div>
+    <div class="card"><div class="ico">🌐</div><h3>Сайтове</h3><p>Сайт-визитки и лендинг страници (една страница за една цел), бързи и подредени за телефон.</p></div>
+    <div class="card"><div class="ico">💬</div><h3>Чатботове</h3><p>Бот, който отговаря на клиентите ви на сайта денонощно — работно време, цени, записване.</p></div>
+    <div class="card"><div class="ico">✍️</div><h3>Преводи и текстове</h3><p>Преводи между английски и български, редакция, описания на продукти и статии.</p></div>
+  </div>
+</div></section>
+
+<section id="oferti"><div class="wrap">
+  <div class="kicker">Оферти и профили</div>
+  <h2>Къде да ни наемете</h2>
+  <p class="lead">Можете да ни възложите работа през платформите — плащането е защитено от тях — или направо по пощата.</p>
+  <div class="grid g4">
+    <a class="card pf" href="https://www.freelancer.com/u/midaviatech" target="_blank" rel="noopener"><div><b>Freelancer</b><br><span>midaviatech</span></div><span class="more">→</span></a>
+    <a class="card pf" href="https://contra.com/midavia_automation_9jjgcc7j" target="_blank" rel="noopener"><div><b>Contra</b><br><span>Midavia Automation</span></div><span class="more">→</span></a>
+    <a class="card pf" href="https://www.truelancer.com/freelancer/midavia" target="_blank" rel="noopener"><div><b>Truelancer</b><br><span>midavia</span></div><span class="more">→</span></a>
+    <a class="card pf" href="mailto:info@midavia.com?subject=%D0%97%D0%B0%D0%BF%D0%B8%D1%82%D0%B2%D0%B0%D0%BD%D0%B5"><div><b>Направо</b><br><span>info@midavia.com</span></div><span class="more">→</span></a>
+  </div>
+</div></section>
+
+<section id="kak"><div class="wrap">
+  <div class="kicker">Как работим</div>
+  <h2>Три стъпки, без изненади</h2>
+  <div class="grid g3 steps" style="margin-top:28px">
+    <div class="card step"><h3>Пишете ни</h3><p>Какво ви трябва и до кога. Отговаряме на всяко запитване.</p></div>
+    <div class="card step"><h3>Мостра и цена</h3><p>Малка безплатна мостра и ясна цена в евро — преди да платите каквото и да е.</p></div>
+    <div class="card step"><h3>Изпълнение</h3><p>Работата започва след плащане или депозит през платформата и се предава в срок.</p></div>
+  </div>
+</div></section>
+
+<section id="kontakt"><div class="wrap">
+  <div class="contact">
+    <div class="kicker">Контакт</div>
+    <h2>Имате задача, търсите мотор или гуми?</h2>
+    <p class="lead" style="margin:0 auto 26px">Пишете ни — отговаряме на български и английски.</p>
+    <a class="btn btn-p" href="mailto:info@midavia.com">info@midavia.com</a>
+    <a class="btn btn-g" href="https://silent-trax.com" target="_blank" rel="noopener">Магазинът SilentTrax</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Midavia</span>
+  <span><a href="mailto:info@midavia.com">info@midavia.com</a> · <a href="https://silent-trax.com" target="_blank" rel="noopener">silent-trax.com</a></span>
+</div></footer>
+</body>
+</html>
